@@ -1,0 +1,30 @@
+name: Vortheory boarding production
+on:
+  pull_request:
+    paths:
+      - 'production/boarding/**'
+      - '.github/workflows/boarding-production.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - run: cd production/boarding && python -m unittest -v test_model
+      - run: cd production/boarding && python render.py ../../boarding-output
+      - run: ffprobe -v error -show_streams -show_format boarding-output/boarding.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boarding-production
+          path: |
+            boarding-output/boarding.mp4
+            boarding-output/manifest.json

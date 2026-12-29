@@ -30,3 +30,5 @@ PUBLICATION HOLD: v1 previews rejected. No first launch or scheduled post until 
 
 ## Narration-first audio mix (user feedback)
 For narrated content, measure stems individually before mixing; normalize narration around -17 LUFS and choose a music bed roughly 18–20 LU below speech as a starting point, with ducking where needed. Narration must stay clearly intelligible; never let the soundtrack compete with it. Final integrated loudness target around -16 to -18 LUFS, true peak no higher than -2 dBTP. Verify by listening where possible; technical metering alone is not a subjective approval. No publication until the editorial hold is lifted.
+
+- Make the actual experiment explicit in the story, e.g. “So we simulated 1,500 random rooms,” alongside the real sampled inputs, trial progression and measured result. Do not merely present a chart or imply live execution when showing a rendered replay; the narration and on-screen wording should truthfully describe the simulation performed.

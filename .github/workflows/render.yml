@@ -1,0 +1,27 @@
+name: Validate and render
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          for sim in pendulum monte_carlo_pi three_body; do
+            python render.py "$sim" --output "output/$sim.mp4" --width 360 --seconds 3 --fps 15
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulation-previews
+          path: output/
+          retention-days: 3

@@ -1,0 +1,34 @@
+name: Vortheory one-time launch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 30 12 *'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: vortheory-first-launch
+  cancel-in-progress: false
+jobs:
+  launch:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mohhossain/Simulations'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check one-time QA approval
+        id: approval
+        run: python scripts/launch_once.py prepare
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.approval.outputs.run_id }}
+          name: studio-${{ steps.approval.outputs.experiment }}
+          path: launch-media
+      - name: Verify actual asset and publish once
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python scripts/launch_once.py publish launch-media

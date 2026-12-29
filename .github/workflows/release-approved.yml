@@ -1,0 +1,50 @@
+name: Vortheory independent-QA release
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 * * * *'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: vortheory-approved-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'mohhossain/Simulations' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Mocked fail-closed publisher tests (no credentials)
+        run: cd scripts && python -m unittest -v test_publish_approved
+      - name: Reconcile any existing attempts (read-only API except journal)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python scripts/publish_approved.py reconcile
+      - name: Select only a new exact independent-QA-approved release
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/publish_approved.py prepare
+      - name: Download exact successful production run artifact
+        if: steps.select.outputs.ready == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.select.outputs.run_id }}
+          name: ${{ steps.select.outputs.artifact_name }}
+          path: ${{ runner.temp }}/vortheory-release-media
+      - name: Verify availability of ffprobe
+        if: steps.select.outputs.ready == 'true'
+        run: command -v ffprobe || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Attest exact approved bytes, publish once, verify destination links
+        if: steps.select.outputs.ready == 'true'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_ASSET_SHA: ${{ steps.select.outputs.asset_sha256 }}
+        run: python scripts/publish_approved.py publish "$APPROVED_ASSET_SHA" "$RUNNER_TEMP/vortheory-release-media"

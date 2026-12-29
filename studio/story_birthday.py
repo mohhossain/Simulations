@@ -99,8 +99,9 @@ def frame(sec):
         t(d,'Not just 23 chances.',540,1490,51,WHITE,False)
     elif sec<17.2:
         p=(sec-11.7)/5.5; k=min(N,max(1,int(N*p**2)+1));idx=k-1;g=GROUPS[idx];dup=duplicates(g)
-        t(d,'LET’S TEST IT',540,224,69)
-        t(d,f'ROOM {k:04d} / {N:,}',540,346,48,CYAN)
+        t(d,'SO WE SIMULATED',540,204,64)
+        t(d,'1,500 RANDOM ROOMS',540,288,61,CYAN)
+        t(d,f'ROOM {k:04d} / {N:,}',540,395,40,WHITE)
         # Each person's card displays the exact birthday drawn in the currently sampled room.
         for i,a in enumerate(g):
             row,col=divmod(i,5);x=150+col*195;y=520+row*164
@@ -113,7 +114,7 @@ def frame(sec):
         # Actual cumulative room progress; no fabricated outcomes.
         rr(d,(110,1484,970,1501),8,(38,66,83))
         rr(d,(110,1484,110+860*k/N,1501),8,CYAN)
-        t(d,'1,500 independent random rooms',540,1555,36,WHITE,False)
+        t(d,'Each room: 23 random birthdays',540,1555,36,WHITE,False)
     elif sec<21:
         p=smooth((sec-17.2)/.8); t(d,'THE RESULT',540,232,70)
         # 1,500 exact trial results as mosaic of individual rooms.

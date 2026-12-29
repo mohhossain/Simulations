@@ -1,8 +1,6 @@
 name: Vortheory one-time launch
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 0 30 12 *'
 permissions:
   contents: write
   actions: read
@@ -11,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   launch:
-    if: github.ref == 'refs/heads/main' && github.repository == 'mohhossain/Simulations'
+    if: false # Editorial hold: user rejected initial visuals; do not publish
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

@@ -1,0 +1,30 @@
+name: Buffer draft publishing test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/buffer-draft-test.yml'
+permissions:
+  contents: read
+concurrency:
+  group: buffer-draft-test
+  cancel-in-progress: false
+jobs:
+  draft-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m unittest discover -s tests -v
+      - name: Render real simulation for draft test
+        run: python render.py monte_carlo_pi --output output/buffer-test.mp4 --width 720 --seconds 12 --fps 30
+      - name: Create three drafts (no public publishing)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python scripts/buffer_draft_test.py output/buffer-test.mp4

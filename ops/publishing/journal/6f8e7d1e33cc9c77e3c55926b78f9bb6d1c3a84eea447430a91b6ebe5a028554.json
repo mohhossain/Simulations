@@ -7,17 +7,17 @@
   "run_id": 52593590296,
   "artifact_id": 18174657559,
   "seed": 2435607546,
-  "state": "attempt_started",
+  "state": "verification_pending_or_failed",
   "channels": {
     "instagram": {
       "id": "6b3456ca131484acae4164d2",
-      "status": "sending",
-      "externalLink": null
+      "status": "sent",
+      "externalLink": "https://www.instagram.com/reel/DhjaolLhAmo/"
     },
     "tiktok": {
       "id": "6b3456d7f825697b22849df1",
-      "status": "sending",
-      "externalLink": null
+      "status": "sent",
+      "externalLink": "https://tiktok.com/@vortheory/video/7724894715707002125"
     },
     "youtube": {
       "status": "attempting"

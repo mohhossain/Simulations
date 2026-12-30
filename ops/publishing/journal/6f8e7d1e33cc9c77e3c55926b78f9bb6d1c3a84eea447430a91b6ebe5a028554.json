@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-29",
+  "mode": "trial",
+  "experiment_id": "ring-road-phantom-traffic-jam",
+  "asset_sha256": "6f8e7d1e33cc9c77e3c55926b78f9bb6d1c3a84eea447430a91b6ebe5a028554",
+  "source_commit": "501821ae732661d38921b7df383155a7848a9d6e",
+  "run_id": 52593590296,
+  "artifact_id": 18174657559,
+  "seed": 2435607546,
+  "state": "attempt_started",
+  "channels": {}
+}

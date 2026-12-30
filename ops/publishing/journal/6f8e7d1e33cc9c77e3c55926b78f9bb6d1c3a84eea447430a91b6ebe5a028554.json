@@ -10,7 +10,9 @@
   "state": "attempt_started",
   "channels": {
     "instagram": {
-      "status": "attempting"
+      "id": "6b3456ca131484acae4164d2",
+      "status": "sending",
+      "externalLink": null
     }
   }
 }

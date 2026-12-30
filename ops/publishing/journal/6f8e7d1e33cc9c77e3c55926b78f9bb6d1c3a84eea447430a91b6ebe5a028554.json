@@ -8,5 +8,9 @@
   "artifact_id": 18174657559,
   "seed": 2435607546,
   "state": "attempt_started",
-  "channels": {}
+  "channels": {
+    "instagram": {
+      "status": "attempting"
+    }
+  }
 }

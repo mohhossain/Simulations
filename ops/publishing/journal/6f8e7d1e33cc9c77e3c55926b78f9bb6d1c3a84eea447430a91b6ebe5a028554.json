@@ -18,6 +18,9 @@
       "id": "6b3456d7f825697b22849df1",
       "status": "sending",
       "externalLink": null
+    },
+    "youtube": {
+      "status": "attempting"
     }
   }
 }
